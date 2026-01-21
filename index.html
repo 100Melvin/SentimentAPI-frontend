@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentiment Analyzer Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="chart.js"></script>
+  <script src="chartjs-plugin-datalabels@2.0.js"></script>
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">SentimentAPI</div>
+    <button class="btn-help" onclick="abrirAyuda()">?</button>
+  </header>
+
+
+<div id="modal-ayuda" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="cerrarAyuda()">&times;</span>
+        <h2>Cmo usar SentimentAPI?</h2>
+        <ol>
+            <li>Escribe tu comentario en el cuadro de texto.</li>
+            <li>Evita usar demasiados signos como <strong>!!!</strong> (aunque ya los limpiamos en el backend).</li>
+            <li>Haz clic en <strong>"Analizar"</strong>.</li>
+            <li>Espera a que aparezca tu tarjeta de resultados con el nivel de confianza.</li>
+        </ol>
+        <p><small>Desarrollado para el Hackathon 2026.</small></p>
+    </div>
+</div>
+  
+  <h1>Sentiment Analysis Multi-lenguaje</h1>
+
+  <section class="card">
+    <h2>Analizar comentario único</h2>
+    <label for="languageSelect">Idioma del texto:</label>
+
+    <select id="languageSelect">
+      <option value="es">Español</option>
+      <option value="pt">Portugués</option>
+    </select>
+
+
+    <div class="textarea-container">
+    <textarea 
+        id="input-comentario" 
+        placeholder="Escribe tu comentario aqui­..."
+        rows="5"
+    ></textarea>
+    <div class="textarea-footer">
+        <span id="char-count">Presiona Analizar para comenzar</span>
+    </div>
+</div>
+
+
+    <button id="btn-nuevo" onclick="resetearInterfaz()">Nuevo Analisis</button>
+
+
+
+    <div id="resultado-container" style="display: none;">
+    <div class="card-sentimiento">
+        <p><strong>Comentario:</strong></p>
+        <p id="texto-comentario"></p>
+        <hr>
+        <p><strong>Clasificacion:</strong></p>
+        <div id="contenedor-clasificacion">
+            <span id="badge-sentimiento" class="badge"></span>
+        </div>
+        <hr>
+        <p><strong>Nivel de Confianza:</strong></p>
+        <h2 id="valor-confianza"></h2>
+    </div>
+</div>
+
+<div id="cargando" style="display: none;">Analizando sentimiento...</div>
+
+
+<div>
+  <h3 id="totalComentarios"></h3>
+  <h3 id="totalSummary"></h3>
+</div>
+
+
+
+<div id="cargando" style="display: none;">Analizando sentimiento...</div>
+
+  </section>
+
+  <section class="card">
+    <h2>Analizar CSV</h2>
+    <div class="controls">
+        <label for="csvLanguageSelect">Idioma del CSV:</label>
+        <select id="csvLanguageSelect">
+          <option value="es">Español</option>
+          <option value="pt">Portugués</option>
+        </select>
+
+        <div class="upload-container" id="drop-area">
+    <div class="upload-content">
+        <span class="upload-icon"></span>
+        <p>Arrastra tu archivo <strong>CSV</strong> aqui</p>
+        <button type="button" class="btn-select" onclick="document.getElementById('csv-file').click()">
+            Seleccionar Archivo
+        </button>
+        <input type="file" id="csv-file" accept=".csv" hidden onchange="validarArchivo(this)">
+        <p id="file-name" class="file-name-display"></p>
+    </div>
+</div>
+
+
+    </div>
+    <button onclick="analyzeCSV()" class="btn-bulk">Subir y Analizar Lote</button>
+    
+    <div id="dashboardSection" style="display:none; margin-top: 30px; text-align: center;">
+        <div class="chart-container">
+            <canvas id="sentimentChart"></canvas>
+        </div>
+        <div id="totalComentarios" class="total-bannerComentario"></div>
+        <div id="totalSummary" class="total-banner"></div>
+    </div>
+
+    <div>
+      <h3 id="totalComentarios"></h3>
+      <h3 id="totalSummary"></h3>
+    </div>
+
+
+
+    <div class="table-container"> 
+      <table class="styled-table" id="tablaMejores"> <thead>
+
+      <div class="table-header-pro">
+        <div class="title-group">
+          <h2>Top 5. Mejores comentarios!!!</h2>
+        </div>
+      </div>
+
+            <tr>
+                <th>Comentario</th>
+                <th>Sentimiento</th>
+                <th>Confianza</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+  </div>
+
+  
+
+
+    <div class="table-container"> 
+      <table class="styled-table" id="tablaCriticos"> <thead>
+
+      <div class="table-header-pro">
+        <div class="title-group">
+          <h2>Comentarios de clientes en peligro.  Prioriza Repuestas a estas personas!!!</h2>
+        </div>
+      </div>
+
+            <tr>
+                <th>Comentario</th>
+                <th>Sentimiento</th>
+                <th>Confianza</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+  </div>
+
+
+  </section>
+
+  <footer class="footer-clean">
+    <div class="footer-line"></div>
+    <div class="footer-container">
+        <span class="project-name">SentimentAPI</span>
+        <span class="divider">|</span>
+        <span class="author">Desarrollado por <strong>H12-25-L-equipo25-DataScient</strong></span>
+        <span class="year">2026</span>
+    </div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #f4f7f6;
+    padding: 20px;
+}
+
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+
+/* TexArea Mejorado*/
+
+.textarea-container {
+    width: 100%;
+    max-width: 600px; /* TamaÃ±o mÃ¡ximo para que no se desparrame */
+    margin: 20px auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    overflow: hidden; /* Para que el footer no se salga de las esquinas redondeadas */
+}
+
+.textarea-container:focus-within {
+    border-color: #4caf50; /* El verde de tu proyecto */
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.15);
+}
+
+#input-comentario {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    outline: none;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.5;
+    resize: none; /* Evita que el usuario lo deforme manualmente */
+    box-sizing: border-box;
+    display: block;
+    min-height: 150px; /* TamaÃ±o por defecto */
+}
+
+.textarea-footer {
+    background: #fcfcfc;
+    padding: 8px 15px;
+    border-top: 1px solid #f0f0f0;
+    text-align: right;
+    font-size: 0.8rem;
+    color: #999;
+}
+
+
+/* resultado de un comentario*/
+
+#resultado-container {
+    animation: fadeIn 0.5s;
+    align-content: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card-sentimiento {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+    max-width: 300px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.verde { background-color: #4caf50; }
+.rojo { background-color: #f44336; }
+.amarillo { background-color: #ffeb3b; color: black; }
+
+#valor-confianza {
+    font-size: 3rem;
+    color: #2c3e50;
+    margin: 10px 0;
+}
+
+
+/* mejorando selector de archivos*/
+
+.upload-container {
+    border: 2px dashed #ccc;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+/* Efecto cuando arrastras un archivo encima */
+.upload-container.highlight {
+    border-color: #4caf50;
+    background-color: #e8f5e9;
+}
+
+.upload-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.btn-select {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.file-name-display {
+    margin-top: 10px;
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+
+/* Mejorando boton selector de idiomas*/
+
+.language-selector {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 5px 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.language-selector:hover {
+    border-color: #4caf50; /* El verde de tu botÃ³n de Ã©xito */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.language-selector select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: #333;
+    font-family: inherit;
+    cursor: pointer;
+    padding-left: 8px;
+    appearance: none; /* Quita la flecha fea de Windows */
+    -webkit-appearance: none;
+}
+
+/* Añadimos una flechita personalizada con CSS */
+.language-selector::after {
+    content: 'â–¼';
+    font-size: 0.7rem;
+    color: #888;
+    margin-left: 5px;
+    pointer-events: none;
+}
+
+.language-selector .icon {
+    font-size: 1.1rem;
+}
+
+.chart-container {
+    width: 350px;
+    margin: 0 auto;
+}
+
+.total-bannerComentario {
+    margin-top: 20px;
+    padding: 15px;
+    background: #2c3e50;
+    color: white;
+    border-radius: 8px;
+    font-size: 1.5em;
+    letter-spacing: 1px;
+}
+
+.total-banner {
+    margin-top: 20px;
+    padding: 15px;
+    background: #2c3e50;
+    color: white;
+    border-radius: 8px;
+    font-size: 1.2em;
+    letter-spacing: 1px;
+}
+
+/* Badges para la tabla */
+.badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    color: white;
+    font-weight: bold;
+}
+.positivo { background-color: #28a745; }
+.negativo { background-color: #dc3545; }
+.neutro { background-color: #007bff; }
+.ignorado { background-color: #ffc107; color: #000; }
+
+
+
+/* titulo de la tabla*/
+.table-header-pro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 40px auto 10px auto;
+    max-width: 900px;
+    padding: 0 10px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.title-group h2 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+
+/*mejorando la tabla*/
+
+.table-container {
+    overflow-x: auto; /* Permite scroll horizontal en mÃ³viles */
+    margin: 20px auto;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: white;
+}
+
+.styled-table thead tr {
+    background-color: #4caf50; /* Tu verde temÃ¡tico */
+    color: #ffffff;
+    text-align: left;
+}
+
+.styled-table th, .styled-table td {
+    padding: 15px 20px;
+}
+
+.styled-table tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Filas intercaladas para mejor lectura */
+.styled-table tbody tr:nth-of-type(even) {
+    background-color: #f9f9f9;
+}
+
+/* Efecto hover al pasar el ratÃ³n */
+.styled-table tbody tr:hover {
+    background-color: #f1f8e9;
+    transition: 0.3s;
+}
+
+/* Etiquetas de estado (Badges) */
+.status-pos {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status-neg {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+
+/* footer*/
+
+.footer-clean {
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    color: #666; /* Gris suave para que no distraiga */
+    font-family: sans-serif;
+    margin-top: 40px;
+}
+
+.footer-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ccc, transparent);
+    margin-bottom: 20px;
+    width: 80%;
+    margin-left: 10% ;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+}
+
+.project-name {
+    font-weight: bold;
+    color: #333;
+}
+
+.divider {
+    color: #ccc;
+}
+
+.author strong {
+    color: #4caf50; /* El verde de tu botÃ³n de Ã©xito */
+}
+
+.year {
+    background: #eee;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* Boton de ayuda circular */
+/* BotÃ³n de ayuda circular */
+.btn-help {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* El fondo oscuro de la ventana */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* Oscurece el fondo */
+}
+
+/* La caja blanca del contenido */
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 25px;
+    border-radius: 12px;
+    width: 320px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    font-family: sans-serif;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}
+
+.close-btn:hover {
+ color: #333; }
